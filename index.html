@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProChurn AI ~ Retention Intelligence for the Enterprise Book | Prowesstics</title>
+<meta name="description" content="ProChurn AI reads the disengagement pattern 10 - 45 days before the customer writes the exit note. 3.5× return, sub-90 day payback. Get your live quote in 60 seconds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Locked palette (RON Design brand) */
+  --ink: #163144;
+  --ink-2: #1B405B;
+  --ink-3: #0F212E;
+  --ink-soft: rgba(22, 49, 68, 0.65);
+  --ink-quiet: rgba(22, 49, 68, 0.42);
+  --ink-whisper: rgba(22, 49, 68, 0.20);
+  --mint: #DFF3EB;
+  --mint-deep: #B8DDD0;
+  --paper-1: #ECF2EF;
+  --paper-2: #DDE7E3;
+  --paper-3: #D2E0DC;
+  --white: #FFFFFF;
+  --live: #4ADE80;
+
+  /* Typography ~ Option C */
+  --font-sans: 'Urbanist', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-italic: 'Instrument Serif', Georgia, serif;
+  --font-label: 'IBM Plex Sans Condensed', 'Urbanist', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.55;
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--paper-1) 0%, var(--paper-2) 55%, var(--paper-3) 100%);
+  position: relative;
+  overflow-x: hidden;
+  letter-spacing: -0.005em;
+}
+
+/* Atmospheric background washes (fixed to viewport) */
+body::before, body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+}
+body::before {
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, var(--mint) 0%, transparent 60%);
+  top: 10%; right: -180px;
+  opacity: 0.55;
+}
+body::after {
+  width: 640px; height: 640px;
+  background: radial-gradient(circle, #A9C7D6 0%, transparent 60%);
+  bottom: -180px; left: 20%;
+  opacity: 0.30;
+}
+
+a { color: inherit; text-decoration: none; }
+
+em, .em {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: inherit;
+}
+.label {
+  font-family: var(--font-label);
+  font-weight: 600;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 40px 32px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   V7 LIQUID GLASS ~ Glass card system
+   Sheen: ::before diagonal specular gradient at soft-light blend
+   Rim: inset 0 1px 0 rgba(255,255,255,0.9) top edge highlight
+   Inner glow: inset 0 30px 40px -30px white at top
+   Depth: 0 24px 55px -18px navy at bottom
+   Requires: position: relative; isolation: isolate; overflow: hidden;
+   ========================================================================== */
+.glass {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.32) 100%);
+  backdrop-filter: blur(32px) saturate(220%);
+  -webkit-backdrop-filter: blur(32px) saturate(220%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 30px 40px -30px rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(22, 49, 68, 0.04),
+    0 4px 12px rgba(22, 49, 68, 0.04),
+    0 20px 50px -18px rgba(22, 49, 68, 0.18);
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.12) 22%, transparent 55%);
+  mix-blend-mode: soft-light;
+}
+
+.glass-strong {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.48) 100%);
+  backdrop-filter: blur(40px) saturate(240%);
+  -webkit-backdrop-filter: blur(40px) saturate(240%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 40px 50px -40px rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 rgba(22, 49, 68, 0.05),
+    0 6px 16px rgba(22, 49, 68, 0.05),
+    0 24px 55px -18px rgba(22, 49, 68, 0.22);
+}
+.glass-strong::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.18) 22%, transparent 55%);
+  mix-blend-mode: soft-light;
+}
+
+.glass-dark {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(140deg, #1B405B 0%, #163144 45%, #0F212E 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 40px 60px -50px rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+    0 6px 16px rgba(15, 33, 46, 0.15),
+    0 24px 55px -20px rgba(15, 33, 46, 0.4);
+}
+.glass-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 25%, transparent 55%);
+}
+
+/* Top bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 60px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.brand-wordmark {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.brand-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 14px;
+  border-left: 1px solid var(--ink-whisper);
+}
+.brand-meta .l1 {
+  font-family: var(--font-label);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}
+.brand-meta .l2 {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1;
+  margin-top: 2px;
+}
+
+/* Version badge ~ status chip, deliberately NOT button-shaped or glossy.
+   CTA CLARITY RULE: specular sheen + full pill radius are reserved for
+   clickable elements only. Status/info chips get a flat outline instead. */
+.version-badge {
+  position: relative;
+  font-family: var(--font-label);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background: transparent;
+  padding: 8px 14px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--ink-whisper);
+  box-shadow: none;
+  cursor: default;
+}
+.live-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--live);
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2), 0 0 12px rgba(74, 222, 128, 0.5);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+/* Hero */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+.eyebrow::before {
+  content: "";
+  width: 36px; height: 1px;
+  background: var(--ink-quiet);
+}
+.eyebrow .cap {
+  font-family: var(--font-label);
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 40px;
+  align-items: start;
+  margin-bottom: 60px;
+}
+.hero-left h1 {
+  font-family: var(--font-sans);
+  font-size: 68px;
+  line-height: 1.02;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+.hero-left h1 em {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-weight: 400;
+}
+.hero-left p {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 520px;
+  margin-bottom: 32px;
+}
+.hero-left p strong { color: var(--ink); font-weight: 600; }
+.highlight {
+  position: relative;
+  display: inline-block;
+}
+.highlight::after {
+  content: "";
+  position: absolute;
+  bottom: 6px; left: -3px; right: -3px;
+  height: 16px;
+  background: linear-gradient(90deg, var(--mint), rgba(223, 243, 235, 0.4));
+  z-index: -1;
+  border-radius: 3px;
+}
+.cta-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 26px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 100px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.25s ease;
+  text-decoration: none;
+  letter-spacing: -0.005em;
+}
+.btn-primary {
+  background: linear-gradient(180deg, #234860 0%, var(--ink) 45%, var(--ink-3) 100%);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 8px 24px rgba(22, 49, 68, 0.28),
+    0 20px 45px -12px rgba(22, 49, 68, 0.38);
+}
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 30%, transparent 60%);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+    0 12px 32px rgba(22, 49, 68, 0.42),
+    0 26px 55px -14px rgba(22, 49, 68, 0.5); }
+
+.btn-ghost {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.42) 100%);
+  backdrop-filter: blur(24px) saturate(220%);
+  -webkit-backdrop-filter: blur(24px) saturate(220%);
+  color: var(--ink);
+  /* CTA CLARITY RULE: a visible ink-toned outline marks this as
+     actionable ~ decorative glass surfaces never carry this border. */
+  border: 1.5px solid rgba(22, 49, 68, 0.28);
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(22, 49, 68, 0.06),
+    0 4px 12px rgba(22, 49, 68, 0.05),
+    0 12px 32px -12px rgba(22, 49, 68, 0.18);
+}
+.btn-ghost::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.15) 30%, transparent 60%);
+  mix-blend-mode: soft-light;
+}
+.btn-ghost:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.6) 100%);
+}
+.btn .arrow { font-family: var(--font-italic); font-style: italic; }
+
+/* Hero right ~ promise card (extends .glass-dark) */
+.promise-card {
+  padding: 32px;
+}
+.promise-card::after {
+  content: "";
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 260px; height: 260px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(223, 243, 235, 0.34), transparent 65%);
+  pointer-events: none;
+}
+.promise-label {
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--mint);
+  margin-bottom: 20px;
+  position: relative;
+}
+.promise-num {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-size: 84px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.012em;
+  color: var(--white);
+  margin-bottom: 14px;
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.promise-num .x { font-size: 40px; color: var(--mint); }
+.promise-desc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.7);
+  position: relative;
+}
+.promise-desc strong { color: var(--white); font-weight: 500; }
+.promise-desc em {
+  font-family: var(--font-italic);
+  font-style: italic;
+  color: var(--mint);
+}
+
+/* ===== Flow diagram ~ Ingest / Predict·Explain / Act ===== */
+.flow-section { margin-bottom: 70px; }
+.flow-eyebrow {
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.flow-eyebrow::before { content:""; width: 24px; height: 1px; background: var(--ink-whisper); }
+.flow-title {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 26px;
+}
+.flow-title em { font-family: var(--font-italic); font-style: italic; color: var(--ink-2); font-weight: 400; }
+.flow-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  padding: 30px 34px 26px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.48) 100%);
+  backdrop-filter: blur(32px) saturate(220%);
+  -webkit-backdrop-filter: blur(32px) saturate(220%);
+  border: 1px solid rgba(255,255,255,0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.9),
+    inset 0 30px 40px -30px rgba(255,255,255,0.6),
+    inset 0 -1px 0 rgba(22,49,68,0.04),
+    0 4px 12px rgba(22,49,68,0.04),
+    0 20px 50px -18px rgba(22,49,68,0.18);
+}
+.flow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.12) 22%, transparent 55%);
+  mix-blend-mode: soft-light;
+}
+.flow-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-label);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-quiet);
+  padding: 0 6px;
+  margin-bottom: 18px;
+}
+.flow-stage { position: relative; height: 340px; }
+.node {
+  position: absolute;
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 11px 20px;
+  border-radius: 100px;
+  white-space: nowrap;
+  z-index: 3;
+  cursor: default;
+}
+.node-in { left: 0; background: var(--white); color: var(--ink); border: 1px solid var(--ink-whisper); box-shadow: 0 2px 6px rgba(22,49,68,0.05); }
+.node-out { right: 0; color: var(--white); border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 4px 12px rgba(22,49,68,0.14); }
+.flow-stage .n1 { top: 4px; }
+.flow-stage .n2 { top: 76px; }
+.flow-stage .n3 { top: 148px; }
+.flow-stage .n4 { top: 220px; }
+.flow-stage .n5 { top: 292px; }
+.flow-stage .o1 { top: 30px;  background: linear-gradient(135deg, var(--mint) 0%, var(--mint-deep) 100%); color: var(--ink); border-color: rgba(22,49,68,0.08); }
+.flow-stage .o2 { top: 108px; background: linear-gradient(135deg, var(--ink-2) 0%, #234860 100%); }
+.flow-stage .o3 { top: 186px; background: linear-gradient(135deg, var(--ink) 0%, var(--ink-2) 100%); }
+.flow-stage .o4 { top: 264px; background: linear-gradient(135deg, var(--ink-3) 0%, var(--ink) 100%); }
+.hub {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: 168px; height: 168px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #234860 0%, var(--ink) 45%, var(--ink-3) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.22),
+    inset 0 30px 44px -30px rgba(255,255,255,0.2),
+    0 10px 28px rgba(22,49,68,0.22),
+    0 30px 60px -20px rgba(22,49,68,0.35);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  z-index: 4;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.hub-word { font-family: var(--font-italic); font-style: italic; font-size: 25px; line-height: 1.05; color: var(--white); }
+.hub-sub { margin-top: 8px; font-family: var(--font-label); font-size: 9.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mint); }
+.flow-caption { margin-top: 16px; text-align: center; font-family: var(--font-label); font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-quiet); }
+svg.connectors { position: absolute; inset: 0; z-index: 1; overflow: visible; }
+
+/* ===== Signal Funnel · Glow Halo (approved final hub treatment) ===== */
+.sf-card { max-width: 640px; margin: 0 auto; }
+.sf-stage { position: relative; height: 380px; }
+.sf-glow {
+  position: absolute; left: 50%; top: 195px; transform: translate(-50%, -50%);
+  width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(223,243,235,0.85) 0%, rgba(223,243,235,0.22) 45%, transparent 72%);
+  filter: blur(3px);
+  z-index: 1;
+}
+.sf-stage .node { font-size: 10.5px; padding: 9px 17px; }
+.sf-n1 { left: 0; top: 10px; }
+.sf-n2 { left: 108px; top: 10px; }
+.sf-n3 { left: 50%; top: -6px; transform: translateX(-50%); }
+.sf-n4 { right: 108px; top: 10px; }
+.sf-n5 { right: 0; top: 10px; }
+.sf-o1 { left: 0; bottom: 6px; background: linear-gradient(135deg, var(--mint) 0%, var(--mint-deep) 100%); color: var(--ink); border-color: rgba(22,49,68,0.08); }
+.sf-o2 { left: 165px; bottom: -4px; background: linear-gradient(135deg, var(--ink-2) 0%, #234860 100%); }
+.sf-o3 { right: 165px; bottom: -4px; background: linear-gradient(135deg, var(--ink) 0%, var(--ink-2) 100%); }
+.sf-o4 { right: 0; bottom: 6px; background: linear-gradient(135deg, var(--ink-3) 0%, var(--ink) 100%); }
+.sf-hub {
+  position: absolute; left: 50%; top: 195px; transform: translate(-50%, -50%);
+  width: 150px; height: 150px; border-radius: 50%;
+  background: linear-gradient(140deg, #2E5C78 0%, var(--ink) 45%, var(--ink-3) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.22),
+    0 16px 34px rgba(22,49,68,0.32),
+    0 0 56px rgba(184,221,208,0.5);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  z-index: 4;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.sf-hub .hub-word { font-size: 22px; }
+.sf-hub .hub-sub { font-size: 9px; }
+@media (max-width: 720px) {
+  .sf-stage { height: auto; }
+  .sf-stage .node, .sf-hub, .sf-glow { position: static; margin: 6px auto; display: block; width: fit-content; transform: none; }
+  .sf-stage svg.connectors { display: none; }
+}
+@media (max-width: 720px) {
+  .flow-stage { height: auto; }
+  .node, .hub { position: static; margin: 6px auto; display: block; width: fit-content; }
+  svg.connectors { display: none; }
+}
+
+/* Stats row (each stat uses .glass) */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 70px;
+}
+.stat {
+  padding: 22px 22px;
+  border-radius: 22px;
+}
+/* CTA CLARITY RULE: stat tiles are informational, not clickable ~ flatten
+   the material so sheen/shadow depth stays reserved for real buttons. */
+.glass.stat {
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(22, 49, 68, 0.04),
+    0 1px 3px rgba(22, 49, 68, 0.03);
+  cursor: default;
+}
+.glass.stat::before { display: none; }
+.stat-label {
+  font-family: var(--font-label);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.stat-num {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: 0.012em;
+  color: var(--ink);
+}
+.stat-num .unit {
+  font-size: 22px;
+  color: var(--ink-soft);
+  margin-left: 2px;
+}
+.stat-note {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin-top: 10px;
+  line-height: 1.5;
+}
+.hatch-mini {
+  position: absolute;
+  top: 22px; right: 22px;
+  width: 26px; height: 26px;
+  border-radius: 6px;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0, transparent 2.5px,
+    var(--ink-quiet) 2.5px, var(--ink-quiet) 3.5px
+  );
+  opacity: 0.5;
+}
+
+/* Live ROI calculator CTA (extends .glass-dark) */
+.calc-cta {
+  padding: 40px 44px;
+  margin-bottom: 40px;
+}
+.calc-cta::after {
+  content: "";
+  position: absolute;
+  top: -100px; right: -80px;
+  width: 300px; height: 300px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(223, 243, 235, 0.32), transparent 65%);
+  pointer-events: none;
+}
+.calc-inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 32px;
+  align-items: center;
+  position: relative;
+}
+.calc-label {
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--mint);
+  margin-bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+}
+.calc-title {
+  font-family: var(--font-sans);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 12px;
+  color: var(--white);
+  letter-spacing: -0.02em;
+}
+.calc-title em {
+  font-family: var(--font-italic);
+  font-style: italic;
+  color: var(--mint);
+}
+.calc-desc {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.55;
+}
+.calc-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: block;
+  background: linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0.9) 100%);
+  padding: 26px 24px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(22, 49, 68, 0.06),
+    0 6px 16px rgba(22, 49, 68, 0.16),
+    0 22px 45px -14px rgba(22, 49, 68, 0.32);
+}
+.calc-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.3) 22%, transparent 55%);
+  mix-blend-mode: soft-light;
+}
+.calc-btn:hover {
+  transform: translate(-1px, -2px);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(22, 49, 68, 0.06),
+    0 10px 24px rgba(22, 49, 68, 0.22),
+    0 28px 55px -14px rgba(22, 49, 68, 0.4);
+}
+.calc-btn-title {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.calc-btn-url {
+  font-family: var(--font-label);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+}
+
+/* Contact row */
+.contact-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 26px;
+  border-top: 1px dashed var(--ink-whisper);
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.contact-links {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.contact-links a {
+  color: var(--ink);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.contact-links a strong {
+  color: var(--ink);
+  font-weight: 500;
+  font-family: var(--font-italic);
+  font-style: italic;
+}
+.contact-links .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--ink-2);
+  display: inline-block;
+}
+.locations {
+  font-family: var(--font-label);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+.locations span { color: var(--ink-quiet); font-weight: 500; }
+
+/* Mobile responsive */
+@media (max-width: 780px) {
+  .wrap { padding: 24px 20px 60px; }
+  .topbar { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 40px; }
+  .hero { grid-template-columns: 1fr; gap: 32px; margin-bottom: 40px; }
+  .hero-left h1 { font-size: 44px; }
+  .promise-num { font-size: 64px; }
+  .stats { grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 40px; }
+  .calc-inner { grid-template-columns: 1fr; }
+  .calc-title { font-size: 22px; }
+  .calc-cta { padding: 28px; }
+  .contact-row { flex-direction: column; align-items: flex-start; }
+  .contact-links { gap: 12px; font-size: 13px; }
+}
+
+/* Mail picker modal ~ Liquid Glass edition */
+#mailModal {
+  display: none; position: fixed; inset: 0;
+  background: rgba(22, 49, 68, 0.42);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  z-index: 1000;
+  align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.62) 100%);
+  backdrop-filter: blur(48px) saturate(240%);
+  -webkit-backdrop-filter: blur(48px) saturate(240%);
+  border-radius: 24px;
+  max-width: 540px;
+  width: 100%;
+  padding: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 50px 60px -50px rgba(255, 255, 255, 0.8),
+    inset 0 -1px 0 rgba(22, 49, 68, 0.05),
+    0 32px 80px -12px rgba(22, 49, 68, 0.4);
+}
+.modal-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.15) 25%, transparent 60%);
+  mix-blend-mode: soft-light;
+}
+.modal-close {
+  position: absolute; top: 14px; right: 14px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.42) 100%);
+  border: 1px solid rgba(255,255,255,0.9);
+  font-size: 18px; cursor: pointer;
+  color: var(--ink-soft);
+  width: 32px; height: 32px; border-radius: 50%;
+  line-height: 1;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,1),
+    0 2px 6px rgba(22,49,68,0.08);
+  z-index: 1;
+}
+.modal-cap {
+  font-family: var(--font-label);
+  font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--ink); font-weight: 600;
+  margin-bottom: 10px;
+}
+.modal-title {
+  font-family: var(--font-sans);
+  font-size: 24px; font-weight: 500;
+  color: var(--ink); line-height: 1.2;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+.modal-title em { font-family: var(--font-italic); font-style: italic; }
+.modal-sub {
+  font-size: 13.5px; color: var(--ink-soft); line-height: 1.5;
+  margin-bottom: 22px;
+}
+.modal-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  margin-bottom: 14px;
+}
+.modal-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.55) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 14px;
+  font-family: var(--font-sans);
+  font-size: 14px; font-weight: 500;
+  color: var(--ink); cursor: pointer;
+  text-align: left;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(22, 49, 68, 0.05),
+    0 3px 10px rgba(22, 49, 68, 0.05),
+    0 10px 22px -10px rgba(22, 49, 68, 0.15);
+}
+.modal-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.12) 30%, transparent 60%);
+  mix-blend-mode: soft-light;
+}
+.modal-btn:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.7) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(22, 49, 68, 0.05),
+    0 5px 14px rgba(22, 49, 68, 0.08),
+    0 14px 30px -10px rgba(22, 49, 68, 0.22);
+}
+.modal-btn .btn-cap {
+  font-family: var(--font-label);
+  font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.modal-btn-clip {
+  background: linear-gradient(180deg, #234860 0%, var(--ink) 45%, var(--ink-3) 100%);
+  color: var(--white); border-color: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 6px 16px rgba(22, 49, 68, 0.24),
+    0 16px 32px -10px rgba(22, 49, 68, 0.36);
+}
+.modal-btn-clip::before {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 30%, transparent 60%);
+  mix-blend-mode: normal;
+}
+.modal-btn-clip .btn-cap { color: var(--mint); }
+.modal-btn-clip:hover {
+  background: linear-gradient(180deg, #29506A 0%, #1E3E56 45%, var(--ink-3) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+    0 10px 24px rgba(22, 49, 68, 0.32),
+    0 22px 44px -12px rgba(22, 49, 68, 0.48);
+}
+.raw-details summary {
+  font-family: var(--font-label);
+  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--ink-soft); cursor: pointer; font-weight: 600;
+}
+.raw-content {
+  margin-top: 10px; padding: 14px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 10px;
+  font-family: 'SF Mono', Consolas, monospace;
+  font-size: 11.5px; line-height: 1.6;
+  color: var(--ink);
+  white-space: pre-wrap;
+  max-height: 200px; overflow-y: auto;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(22, 49, 68, 0.05);
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-wordmark">PROWESSTICS</span>
+      <div class="brand-meta">
+        <span class="l1">ProChurn AI</span>
+        <span class="l2">Retention intelligence</span>
+      </div>
+    </div>
+    <div class="version-badge"><span class="live-dot"></span>V2.4 · Live in Production</div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="eyebrow">
+        <span class="cap">01 · The Signal</span>
+        <span>&nbsp;~ Catch the exit note before it's written</span>
+      </div>
+      <h1>Catch churn <em>before</em><br>it hits <span class="highlight">your books.</span></h1>
+      <p><strong>ProChurn AI</strong> reads the disengagement pattern 10 - 45 days before the customer writes the exit note, attributes the top 3 drivers with confidence, and routes the save to the channel most likely to close it. Trained on your book. Deployed on your stack.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="./quote/" onclick="return goToCalc(event)">Run my payback <span class="arrow">→</span></a>
+        <button type="button" class="btn btn-ghost" onclick="openMailPicker('briefing')">Book a briefing <span class="arrow">→</span></button>
+      </div>
+    </div>
+    <div class="glass-dark promise-card">
+      <svg style="position:absolute;top:16px;left:16px;width:52px;height:52px;z-index:5;pointer-events:none;" viewBox="0 0 64 64">
+  <g fill="#DFF3EB" fill-opacity="0.11">
+    <circle cx="4" cy="4" r="1.6"/><circle cx="16" cy="4" r="1.6"/><circle cx="28" cy="4" r="1.6"/><circle cx="40" cy="4" r="1.6"/><circle cx="52" cy="4" r="1.6"/>
+    <circle cx="4" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/><circle cx="28" cy="16" r="1.6"/><circle cx="40" cy="16" r="1.6"/>
+    <circle cx="4" cy="28" r="1.6"/><circle cx="16" cy="28" r="1.6"/><circle cx="28" cy="28" r="1.6"/>
+    <circle cx="4" cy="40" r="1.6"/><circle cx="16" cy="40" r="1.6"/>
+    <circle cx="4" cy="52" r="1.6"/>
+  </g>
+</svg>
+<svg style="position:absolute;inset:0;z-index:2;pointer-events:none;" viewBox="0 0 360 250" preserveAspectRatio="none">
+  <g fill="none" stroke="#DFF3EB">
+    <circle cx="360" cy="250" r="70" stroke-width="1.40" stroke-opacity="0.14"/>
+    <circle cx="360" cy="250" r="140" stroke-width="1.25" stroke-opacity="0.11"/>
+    <circle cx="360" cy="250" r="215" stroke-width="1.10" stroke-opacity="0.09"/>
+    <circle cx="360" cy="250" r="295" stroke-width="0.95" stroke-opacity="0.07"/>
+    <circle cx="360" cy="250" r="385" stroke-width="0.80" stroke-opacity="0.055"/>
+    <circle cx="360" cy="250" r="485" stroke-width="0.65" stroke-opacity="0.04"/>
+  </g>
+</svg>
+<svg style="position:absolute;bottom:16px;left:16px;z-index:5;pointer-events:none;" width="110" height="75" viewBox="0 0 150 100">
+  <g fill="none" stroke="#DFF3EB" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 6 L10 88 L140 88" stroke-width="1.3" stroke-opacity="0.14"/>
+    <line x1="36" y1="88" x2="36" y2="84" stroke-width="1" stroke-opacity="0.12"/>
+    <line x1="62" y1="88" x2="62" y2="84" stroke-width="1" stroke-opacity="0.12"/>
+    <line x1="88" y1="88" x2="88" y2="84" stroke-width="1" stroke-opacity="0.12"/>
+    <line x1="114" y1="88" x2="114" y2="84" stroke-width="1" stroke-opacity="0.12"/>
+    <path d="M16 82 Q42 76, 62 62 T132 22" stroke-width="1.5" stroke-opacity="0.15"/>
+    <path d="M124 22 L132 22 L128 30" stroke-width="1.5" stroke-opacity="0.15"/>
+    <circle cx="16" cy="82" r="2.2" fill="#DFF3EB" stroke="none" fill-opacity="0.16"/>
+  </g>
+</svg>
+      <div class="promise-label">The ProChurn Promise</div>
+      <div class="promise-num">3.5<span class="x">×</span></div>
+      <div class="promise-desc"><strong>Every dollar invested</strong> returns <em>$3.50</em> in retained premium + recovered revenue ~ inside six months. Fast Track under 90 days for warehouse-ready books.</div>
+    </div>
+  </div>
+
+  <!-- Flow diagram ~ how a customer becomes a save (Signal Funnel · Glow Halo) -->
+  <div class="flow-section">
+    <div class="flow-eyebrow">How It Works</div>
+    <div class="flow-title">From five data sources to <em>one routed save.</em></div>
+    <div class="flow-card sf-card">
+      <svg style="position:absolute;top:16px;left:16px;width:48px;height:48px;z-index:5;pointer-events:none;" viewBox="0 0 64 64">
+  <g fill="#163144" fill-opacity="0.08">
+    <circle cx="4" cy="4" r="1.6"/><circle cx="16" cy="4" r="1.6"/><circle cx="28" cy="4" r="1.6"/><circle cx="40" cy="4" r="1.6"/><circle cx="52" cy="4" r="1.6"/>
+    <circle cx="4" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/><circle cx="28" cy="16" r="1.6"/><circle cx="40" cy="16" r="1.6"/>
+    <circle cx="4" cy="28" r="1.6"/><circle cx="16" cy="28" r="1.6"/><circle cx="28" cy="28" r="1.6"/>
+    <circle cx="4" cy="40" r="1.6"/><circle cx="16" cy="40" r="1.6"/>
+    <circle cx="4" cy="52" r="1.6"/>
+  </g>
+</svg>
+<svg style="position:absolute;inset:0;z-index:2;pointer-events:none;" viewBox="0 0 640 420" preserveAspectRatio="none">
+  <g fill="none" stroke="#163144">
+    <circle cx="640" cy="420" r="70" stroke-width="1.40" stroke-opacity="0.11"/>
+    <circle cx="640" cy="420" r="140" stroke-width="1.25" stroke-opacity="0.09"/>
+    <circle cx="640" cy="420" r="215" stroke-width="1.10" stroke-opacity="0.075"/>
+    <circle cx="640" cy="420" r="295" stroke-width="0.95" stroke-opacity="0.06"/>
+    <circle cx="640" cy="420" r="385" stroke-width="0.80" stroke-opacity="0.05"/>
+    <circle cx="640" cy="420" r="485" stroke-width="0.65" stroke-opacity="0.04"/>
+  </g>
+</svg>
+<svg style="position:absolute;bottom:16px;left:16px;z-index:5;pointer-events:none;" width="100" height="65" viewBox="0 0 150 100">
+  <g fill="none" stroke="#163144" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 6 L10 88 L140 88" stroke-width="1.3" stroke-opacity="0.11"/>
+    <line x1="36" y1="88" x2="36" y2="84" stroke-width="1" stroke-opacity="0.10"/>
+    <line x1="62" y1="88" x2="62" y2="84" stroke-width="1" stroke-opacity="0.10"/>
+    <line x1="88" y1="88" x2="88" y2="84" stroke-width="1" stroke-opacity="0.10"/>
+    <line x1="114" y1="88" x2="114" y2="84" stroke-width="1" stroke-opacity="0.10"/>
+    <path d="M16 82 Q42 76, 62 62 T132 22" stroke-width="1.5" stroke-opacity="0.13"/>
+    <path d="M124 22 L132 22 L128 30" stroke-width="1.5" stroke-opacity="0.13"/>
+    <circle cx="16" cy="82" r="2.2" fill="#163144" stroke="none" fill-opacity="0.14"/>
+  </g>
+</svg>
+      <div class="flow-labels">
+        <span>Ingest</span>
+        <span>Predict · Explain</span>
+        <span>Act</span>
+      </div>
+      <div class="sf-stage">
+        <div class="sf-glow"></div>
+        <svg class="connectors" viewBox="0 0 700 380" preserveAspectRatio="none">
+          <g fill="none" stroke="var(--ink-whisper)" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round">
+            <path d="M55 30  L 350 175"/>
+            <path d="M200 30 L 350 175"/>
+            <path d="M350 16 L 350 175"/>
+            <path d="M500 30 L 350 175"/>
+            <path d="M645 30 L 350 175"/>
+          </g>
+          <g fill="none" stroke="#B8DDD0" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round">
+            <path d="M350 215 L 75 345"/>
+            <path d="M350 215 L 280 358"/>
+            <path d="M350 215 L 420 358"/>
+            <path d="M350 215 L 625 345"/>
+          </g>
+        </svg>
+        <div class="node node-in sf-n1">CRM</div>
+        <div class="node node-in sf-n2">POS</div>
+        <div class="node node-in sf-n3">WEB</div>
+        <div class="node node-in sf-n4">CX</div>
+        <div class="node node-in sf-n5">POLICY</div>
+        <div class="sf-hub">
+          <div class="hub-word">ProChurn<br>AI</div>
+          <div class="hub-sub">GBM · 85% Acc</div>
+        </div>
+        <div class="node node-out sf-o1">Save</div>
+        <div class="node node-out sf-o2">Offer</div>
+        <div class="node node-out sf-o3">Nudge</div>
+        <div class="node node-out sf-o4">Call</div>
+      </div>
+      <div class="flow-caption">Customer #47812 · 78% Churn Probability · 12 Days Out</div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="glass stat">
+      <svg style="position:absolute;top:16px;left:16px;width:36px;height:36px;z-index:5;pointer-events:none;" viewBox="0 0 64 64">
+  <g fill="#163144" fill-opacity="0.08">
+    <circle cx="4" cy="4" r="1.6"/><circle cx="16" cy="4" r="1.6"/><circle cx="28" cy="4" r="1.6"/><circle cx="40" cy="4" r="1.6"/><circle cx="52" cy="4" r="1.6"/>
+    <circle cx="4" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/><circle cx="28" cy="16" r="1.6"/><circle cx="40" cy="16" r="1.6"/>
+    <circle cx="4" cy="28" r="1.6"/><circle cx="16" cy="28" r="1.6"/><circle cx="28" cy="28" r="1.6"/>
+    <circle cx="4" cy="40" r="1.6"/><circle cx="16" cy="40" r="1.6"/>
+    <circle cx="4" cy="52" r="1.6"/>
+  </g>
+</svg>
+<svg style="position:absolute;inset:0;z-index:2;pointer-events:none;" viewBox="0 0 260 175" preserveAspectRatio="none">
+  <g fill="none" stroke="#163144">
+    <circle cx="260" cy="175" r="70" stroke-width="1.40" stroke-opacity="0.11"/>
+    <circle cx="260" cy="175" r="140" stroke-width="1.25" stroke-opacity="0.09"/>
+    <circle cx="260" cy="175" r="215" stroke-width="1.10" stroke-opacity="0.075"/>
+    <circle cx="260" cy="175" r="295" stroke-width="0.95" stroke-opacity="0.06"/>
+    <circle cx="260" cy="175" r="385" stroke-width="0.80" stroke-opacity="0.05"/>
+    <circle cx="260" cy="175" r="485" stroke-width="0.65" stroke-opacity="0.04"/>
+  </g>
+</svg>
+<svg style="position:absolute;bottom:16px;left:16px;z-index:5;pointer-events:none;" width="70" height="48" viewBox="0 0 150 100">
+  <g fill="none" stroke="#163144" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 6 L10 88 L140 88" stroke-width="1.3" stroke-opacity="0.11"/>
+    <line x1="36" y1="88" x2="36" y2="84" stroke-width="1" stroke-opacity="0.10"/>
+    <line x1="62" y1="88" x2="62" y2="84" stroke-width="1" stroke-opacity="0.10"/>
+    <line x1="88" y1="88" x2="88" y2="84" stroke-width="1" stroke-opacity="0.10"/>
+    <line x1="114" y1="88" x2="114" y2="84" stroke-width="1" stroke-opacity="0.10"/>
+    <path d="M16 82 Q42 76, 62 62 T132 22" stroke-width="1.5" stroke-opacity="0.13"/>
+    <path d="M124 22 L132 22 L128 30" stroke-width="1.5" stroke-opacity="0.13"/>
+    <circle cx="16" cy="82" r="2.2" fill="#163144" stroke="none" fill-opacity="0.14"/>
+  </g>
+</svg>
+      <div class="stat-label">Model Accuracy</div>
+      <div class="stat-num">85<span class="unit">%</span></div>
+      <div class="stat-note">Gradient Boosting, 0.92 ROC AUC</div>
+    </div>
+    <div class="glass stat">
+      <svg style="position:absolute;top:16px;left:16px;width:36px;height:36px;z-index:5;pointer-events:none;" viewBox="0 0 64 64">
+  <g fill="#163144" fill-opacity="0.08">
+    <circle cx="4" cy="4" r="1.6"/><circle cx="16" cy="4" r="1.6"/><circle cx="28" cy="4" r="1.6"/><circle cx="40" cy="4" r="1.6"/><circle cx="52" cy="4" r="1.6"/>
+    <circle cx="4" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/><circle cx="28" cy="16" r="1.6"/><circle cx="40" cy="16" r="1.6"/>
+    <circle cx="4" cy="28" r="1.6"/><circle cx="16" cy="28" r="1.6"/><circle cx="28" cy="28" r="1.6"/>
+    <circle cx="4" cy="40" r="1.6"/><circle cx="16" cy="40" r="1.6"/>
+    <circle cx="4" cy="52" r="1.6"/>
+  </g>
+</svg>
+<svg style="position:absolute;inset:0;z-index:2;pointer-events:none;" viewBox="0 0 260 175" preserveAspectRatio="none">
+  <g fill="none" stroke="#163144">
+    <circle cx="260" cy="175" r="70" stroke-width="1.40" stroke-opacity="0.11"/>
+    <circle cx="260" cy="175" r="140" stroke-width="1.25" stroke-opacity="0.09"/>
+    <circle cx="260" cy="175" r="215" stroke-width="1.10" stroke-opacity="0.075"/>
+    <circle cx="260" cy="175" r="295" stroke-width="0.95" stroke-opacity="0.06"/>
+    <circle cx="260" cy="175" r="385" stroke-width="0.80" stroke-opacity="0.05"/>
+    <circle cx="260" cy="175" r="485" stroke-width="0.65" stroke-opacity="0.04"/>
+  </g>
+</svg>
+<svg style="position:absolute;bottom:16px;left:16px;z-index:5;pointer-events:none;" width="70" height="48" viewBox="0 0 150 100">
+  <g fill="none" stroke="#163144" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 6 L10 88 L140 88" stroke-width="1.3" stroke-opacity="0.11"/>
+    <line x1="36" y1="88" x2="36" y2="84" stroke-width="1" stroke-opacity="0.10"/>
+    <line x1="62" y1="88" x2="62" y2="84" stroke-width="1" stroke-opacity="0.10"/>
+    <line x1="88" y1="88" x2="88" y2="84" stroke-width="1" stroke-opacity="0.10"/>
+    <line x1="114" y1="88" x2="114" y2="84" stroke-width="1" stroke-opacity="0.10"/>
+    <path d="M16 82 Q42 76, 62 62 T132 22" stroke-width="1.5" stroke-opacity="0.13"/>
+    <path d="M124 22 L132 22 L128 30" stroke-width="1.5" stroke-opacity="0.13"/>
+    <circle cx="16" cy="82" r="2.2" fill="#163144" stroke="none" fill-opacity="0.14"/>
+  </g>
+</svg>
+      <div class="stat-label">Policies · Liberty</div>
+      <div class="stat-num">62,624</div>
+      <div class="stat-note">Live production deployment</div>
+    </div>
+    <div class="glass stat">
+      <svg style="position:absolute;top:16px;left:16px;width:36px;height:36px;z-index:5;pointer-events:none;" viewBox="0 0 64 64">
+  <g fill="#163144" fill-opacity="0.08">
+    <circle cx="4" cy="4" r="1.6"/><circle cx="16" cy="4" r="1.6"/><circle cx="28" cy="4" r="1.6"/><circle cx="40" cy="4" r="1.6"/><circle cx="52" cy="4" r="1.6"/>
+    <circle cx="4" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/><circle cx="28" cy="16" r="1.6"/><circle cx="40" cy="16" r="1.6"/>
+    <circle cx="4" cy="28" r="1.6"/><circle cx="16" cy="28" r="1.6"/><circle cx="28" cy="28" r="1.6"/>
+    <circle cx="4" cy="40" r="1.6"/><circle cx="16" cy="40" r="1.6"/>
+    <circle cx="4" cy="52" r="1.6"/>
+  </g>
+</svg>
+<svg style="position:absolute;inset:0;z-index:2;pointer-events:none;" viewBox="0 0 260 175" preserveAspectRatio="none">
+  <g fill="none" stroke="#163144">
+    <circle cx="260" cy="175" r="70" stroke-width="1.40" stroke-opacity="0.11"/>
+    <circle cx="260" cy="175" r="140" stroke-width="1.25" stroke-opacity="0.09"/>
+    <circle cx="260" cy="175" r="215" stroke-width="1.10" stroke-opacity="0.075"/>
+    <circle cx="260" cy="175" r="295" stroke-width="0.95" stroke-opacity="0.06"/>
+    <circle cx="260" cy="175" r="385" stroke-width="0.80" stroke-opacity="0.05"/>
+    <circle cx="260" cy="175" r="485" stroke-width="0.65" stroke-opacity="0.04"/>
+  </g>
+</svg>
+<svg style="position:absolute;bottom:16px;left:16px;z-index:5;pointer-events:none;" width="70" height="48" viewBox="0 0 150 100">
+  <g fill="none" stroke="#163144" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 6 L10 88 L140 88" stroke-width="1.3" stroke-opacity="0.11"/>
+    <line x1="36" y1="88" x2="36" y2="84" stroke-width="1" stroke-opacity="0.10"/>
+    <line x1="62" y1="88" x2="62" y2="84" stroke-width="1" stroke-opacity="0.10"/>
+    <line x1="88" y1="88" x2="88" y2="84" stroke-width="1" stroke-opacity="0.10"/>
+    <line x1="114" y1="88" x2="114" y2="84" stroke-width="1" stroke-opacity="0.10"/>
+    <path d="M16 82 Q42 76, 62 62 T132 22" stroke-width="1.5" stroke-opacity="0.13"/>
+    <path d="M124 22 L132 22 L128 30" stroke-width="1.5" stroke-opacity="0.13"/>
+    <circle cx="16" cy="82" r="2.2" fill="#163144" stroke="none" fill-opacity="0.14"/>
+  </g>
+</svg>
+      <div class="stat-label">Renewal Lift</div>
+      <div class="stat-num">27→38<span class="unit">%</span></div>
+      <div class="stat-note">In one quarter, real numbers</div>
+    </div>
+    <div class="glass stat">
+      <svg style="position:absolute;top:16px;left:16px;width:36px;height:36px;z-index:5;pointer-events:none;" viewBox="0 0 64 64">
+  <g fill="#163144" fill-opacity="0.08">
+    <circle cx="4" cy="4" r="1.6"/><circle cx="16" cy="4" r="1.6"/><circle cx="28" cy="4" r="1.6"/><circle cx="40" cy="4" r="1.6"/><circle cx="52" cy="4" r="1.6"/>
+    <circle cx="4" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/><circle cx="28" cy="16" r="1.6"/><circle cx="40" cy="16" r="1.6"/>
+    <circle cx="4" cy="28" r="1.6"/><circle cx="16" cy="28" r="1.6"/><circle cx="28" cy="28" r="1.6"/>
+    <circle cx="4" cy="40" r="1.6"/><circle cx="16" cy="40" r="1.6"/>
+    <circle cx="4" cy="52" r="1.6"/>
+  </g>
+</svg>
+<svg style="position:absolute;inset:0;z-index:2;pointer-events:none;" viewBox="0 0 260 175" preserveAspectRatio="none">
+  <g fill="none" stroke="#163144">
+    <circle cx="260" cy="175" r="70" stroke-width="1.40" stroke-opacity="0.11"/>
+    <circle cx="260" cy="175" r="140" stroke-width="1.25" stroke-opacity="0.09"/>
+    <circle cx="260" cy="175" r="215" stroke-width="1.10" stroke-opacity="0.075"/>
+    <circle cx="260" cy="175" r="295" stroke-width="0.95" stroke-opacity="0.06"/>
+    <circle cx="260" cy="175" r="385" stroke-width="0.80" stroke-opacity="0.05"/>
+    <circle cx="260" cy="175" r="485" stroke-width="0.65" stroke-opacity="0.04"/>
+  </g>
+</svg>
+<svg style="position:absolute;bottom:16px;left:16px;z-index:5;pointer-events:none;" width="70" height="48" viewBox="0 0 150 100">
+  <g fill="none" stroke="#163144" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 6 L10 88 L140 88" stroke-width="1.3" stroke-opacity="0.11"/>
+    <line x1="36" y1="88" x2="36" y2="84" stroke-width="1" stroke-opacity="0.10"/>
+    <line x1="62" y1="88" x2="62" y2="84" stroke-width="1" stroke-opacity="0.10"/>
+    <line x1="88" y1="88" x2="88" y2="84" stroke-width="1" stroke-opacity="0.10"/>
+    <line x1="114" y1="88" x2="114" y2="84" stroke-width="1" stroke-opacity="0.10"/>
+    <path d="M16 82 Q42 76, 62 62 T132 22" stroke-width="1.5" stroke-opacity="0.13"/>
+    <path d="M124 22 L132 22 L128 30" stroke-width="1.5" stroke-opacity="0.13"/>
+    <circle cx="16" cy="82" r="2.2" fill="#163144" stroke="none" fill-opacity="0.14"/>
+  </g>
+</svg>
+      <div class="stat-label">Signal Lead Time</div>
+      <div class="stat-num">10 - 45<span class="unit">d</span></div>
+      <div class="stat-note">Before renewal window closes</div>
+    </div>
+  </div>
+
+  <!-- Calculator CTA -->
+  <div class="glass-dark calc-cta">
+    <svg style="position:absolute;top:16px;left:16px;width:56px;height:56px;z-index:5;pointer-events:none;" viewBox="0 0 64 64">
+  <g fill="#DFF3EB" fill-opacity="0.11">
+    <circle cx="4" cy="4" r="1.6"/><circle cx="16" cy="4" r="1.6"/><circle cx="28" cy="4" r="1.6"/><circle cx="40" cy="4" r="1.6"/><circle cx="52" cy="4" r="1.6"/>
+    <circle cx="4" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/><circle cx="28" cy="16" r="1.6"/><circle cx="40" cy="16" r="1.6"/>
+    <circle cx="4" cy="28" r="1.6"/><circle cx="16" cy="28" r="1.6"/><circle cx="28" cy="28" r="1.6"/>
+    <circle cx="4" cy="40" r="1.6"/><circle cx="16" cy="40" r="1.6"/>
+    <circle cx="4" cy="52" r="1.6"/>
+  </g>
+</svg>
+<svg style="position:absolute;inset:0;z-index:2;pointer-events:none;" viewBox="0 0 1100 220" preserveAspectRatio="none">
+  <g fill="none" stroke="#DFF3EB">
+    <circle cx="1100" cy="220" r="70" stroke-width="1.40" stroke-opacity="0.14"/>
+    <circle cx="1100" cy="220" r="140" stroke-width="1.25" stroke-opacity="0.11"/>
+    <circle cx="1100" cy="220" r="215" stroke-width="1.10" stroke-opacity="0.09"/>
+    <circle cx="1100" cy="220" r="295" stroke-width="0.95" stroke-opacity="0.07"/>
+    <circle cx="1100" cy="220" r="385" stroke-width="0.80" stroke-opacity="0.055"/>
+    <circle cx="1100" cy="220" r="485" stroke-width="0.65" stroke-opacity="0.04"/>
+  </g>
+</svg>
+<svg style="position:absolute;bottom:16px;left:16px;z-index:5;pointer-events:none;" width="130" height="85" viewBox="0 0 150 100">
+  <g fill="none" stroke="#DFF3EB" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 6 L10 88 L140 88" stroke-width="1.3" stroke-opacity="0.14"/>
+    <line x1="36" y1="88" x2="36" y2="84" stroke-width="1" stroke-opacity="0.12"/>
+    <line x1="62" y1="88" x2="62" y2="84" stroke-width="1" stroke-opacity="0.12"/>
+    <line x1="88" y1="88" x2="88" y2="84" stroke-width="1" stroke-opacity="0.12"/>
+    <line x1="114" y1="88" x2="114" y2="84" stroke-width="1" stroke-opacity="0.12"/>
+    <path d="M16 82 Q42 76, 62 62 T132 22" stroke-width="1.5" stroke-opacity="0.15"/>
+    <path d="M124 22 L132 22 L128 30" stroke-width="1.5" stroke-opacity="0.15"/>
+    <circle cx="16" cy="82" r="2.2" fill="#DFF3EB" stroke="none" fill-opacity="0.16"/>
+  </g>
+</svg>
+    <div class="calc-inner">
+      <div>
+        <div class="calc-label">
+          <span style="width:8px; height:8px; border-radius:50%; background: var(--live); display: inline-block;"></span>
+          Live ROI Calculator · 60 seconds
+        </div>
+        <div class="calc-title">Get your <em>live quote</em> on your book, in your browser.</div>
+        <div class="calc-desc">Three inputs ~ data complexity, availability, ingestion cadence. Four outputs ~ payback window, 12-month value defended, tier fit, 3-year multiplier. No sales call required to see the number.</div>
+      </div>
+      <div>
+        <a href="./quote/" onclick="return goToCalc(event)" class="calc-btn">
+          <div class="calc-btn-title">Run my quote →</div>
+          <div class="calc-btn-url">HARISH-E-G.GITHUB.IO/PROCHURN/QUOTE</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact row -->
+  <div class="contact-row">
+    <div class="contact-links">
+      <a href="mailto:sales@prowesstics.com">
+        <span class="dot" style="background: var(--live);"></span>
+        <strong>sales@prowesstics.com</strong>
+      </a>
+      <a href="mailto:contact@prowesstics.com">
+        <span class="dot"></span>
+        contact@prowesstics.com
+      </a>
+      <a href="tel:+919677887796">
+        <span class="dot"></span>
+        +91 96 77 88 77 96
+      </a>
+      <a href="https://prowesstics.com">
+        <span class="dot" style="background: var(--mint-deep);"></span>
+        prowesstics.com
+      </a>
+    </div>
+    <div class="locations">Plano, TX <span>· HQ</span> &nbsp;·&nbsp; Chennai <span>· ODC 1</span> &nbsp;·&nbsp; Singapore <span>· ODC 2</span></div>
+  </div>
+
+</div>
+
+<!-- Mail picker modal (glass edition) -->
+<div id="mailModal">
+  <div class="modal-panel">
+    <button class="modal-close" onclick="closeMailPicker()">×</button>
+    <div class="modal-cap" id="mailLabel">Send via</div>
+    <h3 class="modal-title">Choose how you'd like to send</h3>
+    <p class="modal-sub">The email is already drafted for you with subject and body ~ just pick where to open it.</p>
+    <div class="modal-grid">
+      <button class="modal-btn" onclick="sendViaGmail()">
+        <div class="btn-cap" style="color: #EA4335;">Gmail</div>
+        Open in Gmail compose
+      </button>
+      <button class="modal-btn" onclick="sendViaOutlook()">
+        <div class="btn-cap" style="color: #0078D4;">Outlook</div>
+        Open in Outlook Web
+      </button>
+      <button class="modal-btn" onclick="sendViaMailto()">
+        <div class="btn-cap" style="color: var(--ink-soft);">Mail App</div>
+        Open default mail client
+      </button>
+      <button class="modal-btn modal-btn-clip" id="copyBtn" onclick="copyMailContent()">
+        <div class="btn-cap">Clipboard</div>
+        Copy email content
+      </button>
+    </div>
+    <details class="raw-details">
+      <summary>Show raw email content</summary>
+      <div class="raw-content" id="rawContent"></div>
+    </details>
+  </div>
+</div>
+
+<script>
+// Smart calculator handler ~ works both standalone (sibling file) and deployed (./quote/ subfolder)
+function goToCalc(e) {
+  if (e) e.preventDefault();
+  var path = window.location.pathname;
+  var target;
+  if (/prochurn-landing\.html$/i.test(path)) {
+    // Standalone preview file ~ calculator sits next to it as prochurn-quote-calculator.html
+    target = "./prochurn-quote-calculator.html";
+  } else {
+    // Deployed context (or deploy/index.html locally) ~ calculator lives in quote/ subfolder
+    target = "./quote/index.html";
+  }
+  window.location.href = target;
+  return false;
+}
+
+// Two draft templates
+const DRAFTS = {
+  briefing: {
+    to: "sales@prowesstics.com",
+    cc: "contact@prowesstics.com",
+    subject: "ProChurn AI ~ Briefing request",
+    body: "Hi Prowesstics team,\n\nI read the ProChurn AI capabilities overview and would like to schedule a 20–30 minute briefing to explore how it could apply to our book.\n\nA little context:\n- Company / industry:\n- Approximate book size (customers or policies):\n- What we're trying to solve:\n\nTimes that work for me:\n-\n\nBest regards,"
+  },
+  pilot: {
+    to: "sales@prowesstics.com",
+    cc: "contact@prowesstics.com",
+    subject: "ProChurn AI ~ Pilot conversation",
+    body: "Hi Prowesstics team,\n\nI saw the ProChurn AI capabilities brief and would like to explore a two-week pilot on our book.\n\nSome context you may want to know:\n- Industry / vertical:\n- Approximate book size (customers or policies):\n- Current renewal or retention rate:\n- Preferred pilot start window:\n\nHappy to jump on a briefing call at your convenience.\n\nBest regards,"
+  }
+};
+
+let currentDraft = null;
+
+function openMailPicker(type) {
+  currentDraft = DRAFTS[type];
+  document.getElementById("mailLabel").textContent = type === "briefing" ? "Briefing request" : "Pilot conversation";
+  document.getElementById("rawContent").textContent =
+    "To: " + currentDraft.to + "\n" +
+    "Cc: " + currentDraft.cc + "\n" +
+    "Subject: " + currentDraft.subject + "\n\n" +
+    currentDraft.body;
+  document.getElementById("mailModal").style.display = "flex";
+  document.body.style.overflow = "hidden";
+}
+
+function closeMailPicker() {
+  document.getElementById("mailModal").style.display = "none";
+  document.body.style.overflow = "";
+  const cb = document.getElementById("copyBtn");
+  cb.innerHTML = '<div class="btn-cap">Clipboard</div>Copy email content';
+}
+
+function sendViaGmail() {
+  const d = currentDraft;
+  const url = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(d.to)
+    + "&cc=" + encodeURIComponent(d.cc)
+    + "&su=" + encodeURIComponent(d.subject)
+    + "&body=" + encodeURIComponent(d.body);
+  window.open(url, "_blank");
+  closeMailPicker();
+}
+
+function sendViaOutlook() {
+  const d = currentDraft;
+  const url = "https://outlook.office.com/mail/deeplink/compose?to=" + encodeURIComponent(d.to)
+    + "&cc=" + encodeURIComponent(d.cc)
+    + "&subject=" + encodeURIComponent(d.subject)
+    + "&body=" + encodeURIComponent(d.body);
+  window.open(url, "_blank");
+  closeMailPicker();
+}
+
+function sendViaMailto() {
+  const d = currentDraft;
+  const url = "mailto:" + d.to + "?cc=" + encodeURIComponent(d.cc)
+    + "&subject=" + encodeURIComponent(d.subject)
+    + "&body=" + encodeURIComponent(d.body);
+  window.location.href = url;
+  setTimeout(closeMailPicker, 300);
+}
+
+function copyMailContent() {
+  const d = currentDraft;
+  const full = "To: " + d.to + "\nCc: " + d.cc + "\nSubject: " + d.subject + "\n\n" + d.body;
+  navigator.clipboard.writeText(full).then(() => {
+    const cb = document.getElementById("copyBtn");
+    cb.innerHTML = '<div class="btn-cap" style="color: var(--live);">✓ Copied</div>Paste into any mail client';
+  }).catch(() => {
+    alert("Couldn't copy automatically. Please open the 'Show raw email content' section below and copy manually.");
+  });
+}
+
+// Close modal on backdrop click
+document.getElementById("mailModal").addEventListener("click", function(e) {
+  if (e.target === this) closeMailPicker();
+});
+// Close on Escape
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape" && document.getElementById("mailModal").style.display === "flex") closeMailPicker();
+});
+</script>
+
+</body>
+</html>
